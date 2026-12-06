@@ -1,3 +1,7 @@
+## 2.3.0
+
+Allows use of anyalyser 14.7.0
+
 ## 2.2.1, 2.2.2
 
 Updated documentation in Readme.md (Only).

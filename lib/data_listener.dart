@@ -32,8 +32,8 @@ class DataListener extends HookWidget
 {
   late final void Function() _onNotified;
 
- final List<DataNotifier>            _models;
- final Widget Function(BuildContext) _builder;
+  final List<DataNotifier>            _models;
+  final Widget Function(BuildContext) _builder;
 
   DataListener(
       this._models,
