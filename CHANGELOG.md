@@ -1,6 +1,10 @@
+## 2.4.0
+
+Includes new classes for use with dynamic data (ChangeableValue and ValueListener).
+
 ## 2.3.0
 
-Allows use of anyalyser 14.7.0
+Allows use of analyser 14.7.0
 
 ## 2.2.1, 2.2.2
 

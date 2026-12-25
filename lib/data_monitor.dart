@@ -10,4 +10,8 @@ export 'src/collections/monitored_set.dart';
 export 'src/utilities/data_item.dart';
 export 'src/utilities/data_notifier.dart';
 
+export 'changeable_value.dart';
+export 'data_listener.dart';
+export 'value_listener.dart';
+
 /// Annotations, Collections and Utilities for use in your data model classes.
