@@ -15,11 +15,31 @@ import 'package:flutter/widgets.dart';
 ///       List<ChangeableValue<dynamic>> database = [];
 ///
 ///       Database() {
-///         database.add(ChangeableValue<bool>(1, false, callback));
-///         database.add(ChangeableValue<bool>(2, 10.2,  callback));
+///         database.add(ChangeableValue<bool>  (1, false, callback));
+///         database.add(ChangeableValue<double>(2, 10.2,  callback));
 ///       }
 ///
-///       void callback(int key,
+///       void callback(dynamic key,
+///                     dynamic oldValue,
+///                     dynamic newValue) {
+///         print('called back for $key: old is: $oldValue, new is: $newValue');
+///       }
+///     }
+///
+/// Or, for a database that uses a string as a lookup into a Map, use something
+/// like the following:
+///
+///     class Database
+///     {
+///       Map<String, ChangeableValue<dynamic>> database = {};
+///       String key;
+///
+///       Database() {
+///         database[key = 'ABC'] = ChangeableValue<bool>  (key, false, callback);
+///         database[key = 'XYZ'] = ChangeableValue<double>(key, 10.2,  callback);
+///       }
+///
+///       void callback(dynamic key,
 ///                     dynamic oldValue,
 ///                     dynamic newValue) {
 ///         print('called back for $key: old is: $oldValue, new is: $newValue');
@@ -27,11 +47,11 @@ import 'package:flutter/widgets.dart';
 ///     }
 class ChangeableValue<T> extends ValueNotifier<T>
 {
-  void Function (int key,
+  void Function (dynamic key,
                  dynamic oldValue,
                  dynamic newValue)? valueChanged;
   dynamic oldValue;
-  int     key;
+  dynamic key;
 
   ChangeableValue(
       this.key,

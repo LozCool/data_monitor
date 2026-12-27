@@ -1,3 +1,8 @@
+## 2.4.2
+
+Unbroke breaking change in v2.4.1. ChangeableValue now takes a key on callback
+that is dynamic (no longer int or String).
+
 ## 2.4.1
 
 Breaking change: ChangeableValue now takes an int key, not a String.
