@@ -1,3 +1,7 @@
+## 2.4.1
+
+Breaking change: ChangeableValue now takes an int key, not a String.
+
 ## 2.4.0
 
 Includes new classes for use with dynamic data (ChangeableValue and ValueListener).

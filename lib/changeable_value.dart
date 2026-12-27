@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 /// the old and new values via an optional callback when a change
 /// occurs.
 ///
-/// The constructor also takes a String key that can be used to identify
+/// The constructor also takes an int key that can be used to identify
 /// the value that has changed (in the callback).
 ///
 /// You can use this class to build a dynamic database if you use code
@@ -12,15 +12,14 @@ import 'package:flutter/widgets.dart';
 ///
 ///     class Database
 ///     {
-///       Map<String, ChangeableValue<dynamic>> database = {};
-///       String key;
+///       List<ChangeableValue<dynamic>> database = [];
 ///
 ///       Database() {
-///         database[key = 'ABC'] = ChangeableValue<bool>(key, false, callback);
-///         database[key = 'XYZ'] = ChangeableValue<bool>(key, 10.2,  callback);
+///         database.add(ChangeableValue<bool>(1, false, callback));
+///         database.add(ChangeableValue<bool>(2, 10.2,  callback));
 ///       }
 ///
-///       void callback(String key,
+///       void callback(int key,
 ///                     dynamic oldValue,
 ///                     dynamic newValue) {
 ///         print('called back for $key: old is: $oldValue, new is: $newValue');
@@ -28,11 +27,11 @@ import 'package:flutter/widgets.dart';
 ///     }
 class ChangeableValue<T> extends ValueNotifier<T>
 {
-  void Function (String key,
+  void Function (int key,
                  dynamic oldValue,
                  dynamic newValue)? valueChanged;
   dynamic oldValue;
-  String  key;
+  int     key;
 
   ChangeableValue(
       this.key,
